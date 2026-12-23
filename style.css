@@ -34,145 +34,103 @@ img { display: block; width: 100%; }
 a { text-decoration: none; color: inherit; }
 button, input, textarea, select { font: inherit; }
 
-/* Header / Brand */
+/* Exact Header / Navigation Bar Fix (keeps your pill buttons & colors) */
 .site-header {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
-  min-height: 94px;
+  min-height: 92px;
   z-index: 1000;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 12px 5.5%;
-  background: rgba(255, 255, 255, 0.97);
-  backdrop-filter: blur(14px);
-  color: var(--black);
-  border-bottom: 1px solid rgba(212, 175, 55, 0.30);
-  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.055);
-  transition: 0.3s ease;
-}
-.site-header.scrolled {
+  gap: 20px;
+  padding: 12px 5%;
   background: rgba(255, 255, 255, 0.98);
-  padding-block: 10px;
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.06);
 }
 
 .brand,
 .brand-with-logo {
   display: flex;
-  gap: 16px;
   align-items: center;
-  min-width: 330px;
+  gap: 14px;
+  flex-shrink: 0;
 }
 
 .brand-logo {
-  display: block;
-  width: 78px;
-  height: 78px;
-  flex: 0 0 78px;
+  width: 72px;
+  height: 72px;
+  flex: 0 0 72px;
   object-fit: contain;
   border-radius: 50%;
-  background: #fff;
-  opacity: 1;
-  visibility: visible;
-  box-shadow:
-    0 0 0 1px rgba(212, 175, 55, 0.35),
-    0 8px 22px rgba(0, 0, 0, 0.10);
-  transition: transform 0.35s ease, box-shadow 0.35s ease;
-}
-.brand-with-logo:hover .brand-logo {
-  transform: rotate(-2deg) scale(1.04);
-  box-shadow:
-    0 0 0 2px rgba(212, 175, 55, 0.52),
-    0 12px 28px rgba(0, 0, 0, 0.14);
 }
 
+.brand-copy,
 .brand-copy-premium {
   display: flex;
   flex-direction: column;
-  line-height: 1;
+  line-height: 1.05;
 }
+
 .brand strong,
 .brand-copy-premium strong {
-  display: block;
   font-family: "Cormorant Garamond", serif;
-  font-size: 29px;
+  font-size: 30px;
   font-weight: 700;
-  letter-spacing: 2.4px;
-  color: #0B0B0B;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+  letter-spacing: 3px;
+  color: #0b0b0b;
 }
+
 .brand small,
 .brand-copy-premium small {
-  display: block;
-  margin-top: 7px;
+  margin-top: 6px;
   font-family: "Inter", sans-serif;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 8px;
-  color: var(--gold-dark);
+  color: #b58a1f;
 }
 
 .main-nav {
   display: flex;
   align-items: center;
+  justify-content: flex-end;
   gap: 8px;
   flex-wrap: nowrap;
-  font-size: 13px;
+  white-space: nowrap;
 }
+
 .main-nav .nav-link {
-  position: relative;
-  padding: 8px 12px;
-  border: 1px solid rgba(12, 12, 12, 0.12);
+  padding: 9px 15px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.72);
-  color: var(--black);
+  border: 1px solid rgba(0, 0, 0, 0.10);
+  background: #ffffff;
+  color: #1c1c1c;
+  font-size: 13px;
   font-weight: 600;
-  transition: color 0.25s ease, border-color 0.25s ease, background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
 }
-.main-nav .nav-link::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  bottom: 4px;
-  width: 0;
-  height: 2px;
-  background: linear-gradient(90deg, var(--gold-deep), var(--gold));
-  transform: translateX(-50%);
-  transition: width 0.3s ease;
-  border-radius: 20px;
-}
-.main-nav .nav-link:hover,
-.main-nav .nav-link.active {
-  color: var(--gold-dark);
-  border-color: rgba(212, 175, 55, 0.70);
-  background: #fffdf8;
-  box-shadow: 0 6px 16px rgba(135, 100, 30, 0.10);
-  transform: translateY(-1px);
-}
-.main-nav .nav-link:hover::after,
-.main-nav .nav-link.active::after {
-  width: 48%;
+
+.main-nav .nav-link.active,
+.main-nav .nav-link:hover {
+  border-color: rgba(212, 175, 55, 0.75);
+  color: #b58a1f;
+  background: #fffdf6;
 }
 
 .main-nav .nav-cta {
   margin-left: 4px;
-  min-width: 104px;
-  text-align: center;
-  padding: 11px 20px;
+  padding: 11px 22px;
   border-radius: 999px;
-  background: linear-gradient(135deg, #E5C766, #B88B22);
-  color: #0A0A0A;
-  border: 1px solid #A77D15;
-  box-shadow:
-    0 8px 18px rgba(180, 136, 26, 0.28),
-    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  background: linear-gradient(135deg, #e5c766, #b88b22);
+  color: #0a0a0a;
+  border: 1px solid #a77d15;
+  font-size: 13px;
   font-weight: 800;
-  letter-spacing: 0.3px;
-  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
-  animation: bookPulse 3.4s ease-in-out infinite;
+  white-space: nowrap;
 }
 .main-nav .nav-cta:hover {
   transform: translateY(-2px) scale(1.03);
