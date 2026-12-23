@@ -8,9 +8,8 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Playfair+Display:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 
 <body>
@@ -39,6 +38,12 @@
 
   <main>
     <section class="hero" id="home">
+      <!-- CHANGED: Day & Night 16:9 hero images for crossfade/toggle -->
+      <div class="hero-slides" aria-hidden="true">
+        <img src="assets/hero-day.jpg" alt="Robarosiya Hotel daytime entrance" class="hero-img active" data-mode="day">
+        <img src="assets/hero-night.jpg" alt="Robarosiya Hotel night entrance" class="hero-img" data-mode="night">
+      </div>
+
       <div class="hero-overlay"></div>
       <div class="hero-content reveal">
         <p class="eyebrow">WELCOME TO ROBAROSIYA HOTEL</p>
@@ -49,6 +54,12 @@
         <div class="hero-actions">
           <a href="#rooms" class="btn btn-primary">Explore Rooms</a>
           <a href="#wedding" class="btn btn-outline">Plan Your Wedding</a>
+
+          <!-- ADDED: Day / Night hero switcher -->
+          <div class="mode-toggle" role="group" aria-label="Hero view mode">
+            <button type="button" data-switch="day" class="active">Day</button>
+            <button type="button" data-switch="night">Night</button>
+          </div>
         </div>
       </div>
 
@@ -239,97 +250,87 @@
           </label>
 
           <button class="btn btn-primary full" type="submit">Send via WhatsApp</button>
-          <!--<small class="form-note">Update the WhatsApp number in <strong>script.js</strong> before publishing.</small> -->
         </form>
       </div>
     </section>
-<section class="section contact" id="contact">
-  <div class="section-heading reveal">
-    <p class="eyebrow dark">CONTACT US</p>
-    <h2>We’d Love to Hear From You</h2>
-  </div>
 
-  <div class="contact-grid">
+    <section class="section contact" id="contact">
+      <div class="section-heading reveal">
+        <p class="eyebrow dark">CONTACT US</p>
+        <h2>We’d Love to Hear From You</h2>
+      </div>
 
-    <div class="contact-card reveal">
-      <span>📍</span>
-      <h3>Location</h3>
-      <p>
+      <div class="contact-grid">
+        <div class="contact-card reveal">
+          <span>📍</span>
+          <h3>Location</h3>
+          <p>
+            <a
+              href="https://maps.app.goo.gl/G9VzfU4uR9u6pZUF6"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contact-link"
+            >
+              Robarosiya Hotel,<br>
+              Kuruduvatta,<br>
+              Katuwana.
+            </a>
+          </p>
+        </div>
+
+        <div class="contact-card reveal">
+          <span>📞</span>
+          <h3>Phone</h3>
+          <p>
+            <a href="tel:+94775530935" class="contact-link">+94 77 5530 935</a>
+          </p>
+        </div>
+
+        <div class="contact-card reveal">
+          <span>✉️</span>
+          <h3>Email</h3>
+          <p>
+            <a href="mailto:robarosiyahotel7@gmail.com" class="contact-link">robarosiyahotel7@gmail.com</a>
+          </p>
+        </div>
+
+        <div class="contact-card reveal">
+          <span>🕒</span>
+          <h3>Inquiries</h3>
+          <p>Open daily</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="location-section" id="location">
+      <div class="location-header">
+        <p class="eyebrow dark">OUR LOCATION</p>
+        <h2>Find Robarosiya Hotel</h2>
+        <p>Visit us at Katuwana and easily get directions through Google Maps.</p>
+      </div>
+
+      <div class="location-card">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d6205.383596263227!2d80.70019995247831!3d6.273379207448353!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae15700277b3acf%3A0xb9544f32ff12b6d7!2sROBAROSIYA%20HOTEL!5e1!3m2!1sen!2slk!4v1790135525893!5m2!1sen!2slk"
+          width="100%"
+          height="450"
+          style="border:0;"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+
+      <div class="location-actions">
         <a
           href="https://maps.app.goo.gl/G9VzfU4uR9u6pZUF6"
           target="_blank"
-          class="contact-link"
-        >
-          Robarosiya Hotel,<br>
-          Kuruduvatta,<br>
-          Katuwana.
+          rel="noopener noreferrer"
+          class="map-direction-btn">
+          📍 Get Directions
         </a>
-      </p>
-    </div>
-
-    <div class="contact-card reveal">
-      <span>📞</span>
-      <h3>Phone</h3>
-      <p>
-        <a
-          href="tel:+94775530935"
-          class="contact-link"
-        >
-          +94 77 5530 935
-        </a>
-      </p>
-    </div>
-
-    <div class="contact-card reveal">
-      <span>✉️</span>
-      <h3>Email</h3>
-      <p>
-        <a
-          href="mailto:robarosiyahotel7@gmail.com"
-          class="contact-link"
-        >
-          robarosiyahotel7@gmail.com
-        </a>
-      </p>
-    </div>
-
-    <div class="contact-card reveal">
-      <span>🕒</span>
-      <h3>Inquiries</h3>
-      <p>Open daily</p>
-    </div>
-
-  </div>
-</section>
-    
-    <section class="location-section" id="location">
-  <div class="location-header">
-    <p class="eyebrow dark">OUR LOCATION</p>
-    <h2>Find Robarosiya Hotel</h2>
-    <p>Visit us at Katuwana and easily get directions through Google Maps.</p>
-  </div>
-
-  <div class="location-card">
-    <iframe
-      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d6205.383596263227!2d80.70019995247831!3d6.273379207448353!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae15700277b3acf%3A0xb9544f32ff12b6d7!2sROBAROSIYA%20HOTEL!5e1!3m2!1sen!2slk!4v1790135525893!5m2!1sen!2slk"
-      width="100%"
-      height="450"
-      style="border:0;"
-      allowfullscreen=""
-      loading="lazy"
-      referrerpolicy="no-referrer-when-downgrade">
-    </iframe>
-  </div>
-
-  <div class="location-actions">
-    <a
-      href="https://maps.app.goo.gl/G9VzfU4uR9u6pZUF6"
-      target="_blank"
-      class="map-direction-btn">
-      📍 Get Directions
-    </a>
-  </div>
-</section>
+      </div>
+    </section>
   </main>
 
   <footer>
@@ -347,8 +348,33 @@
     <p>© <span id="year"></span> Robarosiya Hotel. All Rights Reserved.</p>
   </footer>
 
-  <a class="whatsapp-float" href="#booking" aria-label="WhatsApp inquiry">💬</a>
+  <a
+    class="whatsapp-float"
+    href="https://wa.me/94775530935?text=Hello%20Robarosiya%20Hotel%2C%20I%20would%20like%20to%20make%20a%20booking."
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="WhatsApp inquiry"
+  >💬</a>
 
   <script src="script.js"></script>
+  <script>
+    const yearEl = document.getElementById('year');
+    if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+    const switchButtons = document.querySelectorAll('[data-switch]');
+    const heroSlides = document.querySelectorAll('.hero-img');
+
+    function setHeroMode(mode) {
+      heroSlides.forEach((img) => img.classList.toggle('active', img.dataset.mode === mode));
+      switchButtons.forEach((btn) => btn.classList.toggle('active', btn.dataset.switch === mode));
+    }
+
+    switchButtons.forEach((btn) => {
+      btn.addEventListener('click', () => setHeroMode(btn.dataset.switch));
+    });
+
+    const hour = new Date().getHours();
+    setHeroMode(hour >= 18 || hour < 6 ? 'night' : 'day');
+  </script>
 </body>
 </html>
